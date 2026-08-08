@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<!-- saved from url=(0070)file:///C:/Users/Home/Desktop/Baseball%20Arcade/Baseball%20Arcade.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baseball Arcade</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
+  }
+  #wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  canvas {
+    background: #fff;
+    image-rendering: auto;
+    box-shadow: 0 0 0 2px #000;
+  }
+</style>
+<style id="custom-cursor" type="text/css">body button, body [type='button'], body input[type='reset'], body input[type='submit'], body [role="button"], ::-webkit-search-cancel-button, ::-webkit-search-decoration, ::-webkit-scrollbar-button, ::-webkit-file-upload-button, [role^=button], .cc_pointer, [type="search"]::-webkit-search-cancel-button, a, select, [type="search"]::-webkit-search-decoration, .paper-button, .ytp-progress-bar-container, input[type=submit], :link, :visited, a > *, img,  ::-webkit-scrollbar-button, .ogdlpmhglpejoiomcodnpjnfgcpmgale_pointer, ::-webkit-file-upload-button, .ytp-volume-panel, #myogdlpmhglpejoiomcodnpjnfgcpmgale .icon, body .custom-cursor-on-hover {cursor: url("data:image/png;base64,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") 8 1, pointer !important;} html,body,body select,body .custom-cursor-default-hover {cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEpUlEQVR4AcRXaUgkVxCuHl2UNRKP1ZibJYdrzI+IeEBCXERBUaL+iAfeN55ovIgiYkJUZNE/UX8paBRDdBPiSjSKoIhRRISICAY1iAdRE1QUFc989ZbptXeadWZ2Zrfp6un3vfeqvn5Vr+qNZmdn54eRkZGdq6urIHoJl2ZoaOjLpKSkOw9xgcSnL5qDhg1aWFhQSUnJ7cHBwUcg8RFjL0oEAa2x3Nxc+4mJiSGQeFeLmftXQeDy8pIyMjLenJ+fHwYJZ3MbZ/0KAgwcHx9TYmLiB8vLy7+BxCuMmVN0CLCx3d1dio2N9dzc3PwVJKwYM5eoEmBj29vbhN3hv7+/3w0SFoyZQ3QIwJhsZ2lpiVJSUiJOTk5aZNDELzIBNuzu7k41NTUUHx9PHJBsa3Z2ljIzM9MvLi6+47apRSZgb29PPT09FBMTQ9XV1RwDwpYkSTQ2NkalpaXlIPmVAE34kAm4ubmRtbW1rNrV1ZVgULQ1Go0gV1tb+wBYnABN9JAJzMzM0Pr6ulB7fn5OfX19JEmSaPODs2VLS4vU3NzcBhIhjJlCBAEopNPTUwoODiZkQwoMDCQm9LQBS0tLqquru/UTLsz57Ol+Y9qCAPuffb+3t0f9/f20urpKvOxqCplEWVnZ7YGBAa4bH6uNMQQTBCRJEtHPEd/U1ERVVVVUXl5OeXl55OPjQ+yS60olSeI+u/Hx8d+xEnev9xn6LghoJzk5OVFISAinYkpLS6PCwkLq7u6m1tZWRTzweN6m2J5vzM3Ncd14jTFjREFAq4BdEB0dTaGhoYTqKGKCyeBrtUPELxIUk30PCWsQfbYCNPChSqCoqIimp6dpYWGBsrOzRVJCgSIkIx31SNWcMz7Z2NjoA4kn+1hnpDqgSgDK5NEcmGdnZ2Rra0s2NjYyfv0FxzpeifsY+yNIGFQ3VAmw/3l5WfjdyupxQYTy63YV7ysrK1RQUBAGMB6i961KIDU1lSYnJ2l0dJQqKytJe/n6+pKDgwOlp6cL1+Tn54tAZZfhSEdxcXEHGDsP0ftWJbC2tsZ+pampKYUijgfOlhEREX8VFxffxRe/ja36ek5OjlNWVpZ9QEDAHUmSZhSTbmjoEFhcXKSwsDA6PDykxsZGkSG1Ory9vcnT05Pa2to+BPY+jK1D/oH8C9mDnAI36FYQ4MgPDw8nLsv4r/Afx0BHR4dCIc6MhExMW1tbhYoOIxuCAJjT8PAwRUVFiXqAxFPn6Oh4H76+QvFRrALnBmdnZ+rq6gpGUN4z0q48TRA4ODgQgYWIv2poaChB1H8NUvM4DT08Ojqizs5OeQJXxeTkZGpvb5ewQs99PhAE+CSMKD6rqKhIgOEHWmt2dnbfMimuD5wLtDhnSU5Avb298VgFBy1uzK8mKCgIq9m1gUgOg/EnnwptaM/ha3/hgORV4NMyVoj8/f1FtUT/LQx7FWL0rYGvU/38/N6CsgE1Lej/hleBDXt4eAh3JCQkXCBPPMLR/XPM+1ttnr6YcMGzBsPAn4iFn728vKi+vv4Ahr9HYbrn4uLyBfr+eNZcffpuJMBKsAqJ2PtRkZGR7+DcmAfDS4zrIzeN+R8AAP//cfOWTAAAAAZJREFUAwCEOvS4SM81QwAAAABJRU5ErkJggg==") 1 0, auto !important;}</style></head>
+<body data-new-gr-c-s-check-loaded="14.1310.0" data-gr-ext-installed="">
+<div id="wrap">
+  <canvas id="game" width="480" height="270" style="width: 960px; height: 540px;"></canvas>
+</div>
+<script>
+"use strict";
+
+/* =========================================================================
+   BASEBALL ARCADE
+   Single-file, black & white, pixelated baseball game.
+   Inspired by the Chrome offline dino game (one-button, blocky, monochrome).
+   ========================================================================= */
+
+const W = 480, H = 270;
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = true;
+
+// Colors (monochrome only)
+const BLACK = "#000000";
+const WHITE = "#ffffff";
+const GRAY  = "#9a9a9a"; // single dither/shade gray
+
+/* ---- Responsive scaling: keep internal res, scale CSS to fit window ---- */
+function resize() {
+  const pad = 16;
+  const sx = (window.innerWidth - pad) / W;
+  const sy = (window.innerHeight - pad) / H;
+  let s = Math.max(1, Math.floor(Math.min(sx, sy)));
+  canvas.style.width = (W * s) + "px";
+  canvas.style.height = (H * s) + "px";
+}
+window.addEventListener("resize", resize);
+resize();
+
+/* =========================================================================
+   INPUT
+   ========================================================================= */
+const keys = {};
+const justPressed = {};
+const KEYMAP = {
+  "ArrowUp": "up", "ArrowDown": "down", "ArrowLeft": "left", "ArrowRight": "right",
+  "KeyW": "up", "KeyS": "down", "KeyA": "left", "KeyD": "right",
+  " ": "action", "Space": "action", "Enter": "action",
+  "Escape": "back", "Backspace": "back"
+};
+window.addEventListener("keydown", (e) => {
+  const k = KEYMAP[e.code] || KEYMAP[e.key];
+  if (k) {
+    if (!keys[k]) justPressed[k] = true;
+    keys[k] = true;
+    e.preventDefault();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  const k = KEYMAP[e.code] || KEYMAP[e.key];
+  if (k) { keys[k] = false; e.preventDefault(); }
+});
+// Mouse wheel scroll for team select screen
+window.addEventListener("wheel", (e) => {
+  if (screen !== SCREEN.SELECT) return;
+  e.preventDefault();
+  // Scroll one row per wheel tick to keep movement predictable
+  const step = selRowH();
+  selScroll += (e.deltaY > 0) ? step : -step;
+  selScroll = Math.max(0, Math.min(selMaxScroll(), selScroll));
+}, { passive: false });
+function pressed(k) { return !!justPressed[k]; }
+function clearJustPressed() { for (const k in justPressed) justPressed[k] = false; }
+
+/* =========================================================================
+   DRAW HELPERS
+   ========================================================================= */
+function clear(c) {
+  ctx.fillStyle = c || WHITE;
+  ctx.fillRect(0, 0, W, H);
+}
+function rect(x, y, w, h, c) {
+  ctx.fillStyle = c;
+  ctx.fillRect(x | 0, y | 0, w | 0, h | 0);
+}
+function outline(x, y, w, h, c, t) {
+  t = t || 1; c = c || BLACK;
+  rect(x, y, w, t, c);
+  rect(x, y + h - t, w, t, c);
+  rect(x, y, t, h, c);
+  rect(x + w - t, y, t, h, c);
+}
+// Blocky pixel text via scaled monospace. Snapping to integers keeps it crisp.
+function text(str, x, y, size, c, align) {
+  ctx.fillStyle = c || BLACK;
+  ctx.font = "bold " + size + "px 'Courier New', monospace";
+  ctx.textBaseline = "top";
+  ctx.textAlign = align || "left";
+  ctx.fillText(str, x | 0, y | 0);
+  ctx.textAlign = "left";
+}
+function textCenter(str, y, size, c) { text(str, W / 2, y, size, c, "center"); }
+// Draw text, shrinking the font size until it fits within maxWidth.
+function textFit(str, x, y, size, c, align, maxWidth) {
+  let s = size;
+  ctx.font = "bold " + s + "px 'Courier New', monospace";
+  while (s > 7 && ctx.measureText(str).width > maxWidth) {
+    s--;
+    ctx.font = "bold " + s + "px 'Courier New', monospace";
+  }
+  text(str, x, y, s, c, align);
+}
+
+// Dither pattern fill (creates gray-ish texture using only black dots)
+function ditherRect(x, y, w, h, density) {
+  density = density || 2;
+  ctx.fillStyle = BLACK;
+  for (let yy = 0; yy < h; yy += density) {
+    for (let xx = ((yy / density) % 2 ? density : 0); xx < w; xx += density * 2) {
+      ctx.fillRect((x + xx) | 0, (y + yy) | 0, 1, 1);
+    }
+  }
+}
+
+/* =========================================================================
+   DETERMINISTIC RNG (seeded) — for consistent player looks
+   ========================================================================= */
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* =========================================================================
+   PLAYER SPRITES — generated from a seed so each player looks distinct
+   but is always consistent. Drawn as a blocky little ballplayer.
+   pose: "bat" | "field" | "stand"
+   facing: 1 (right) | -1 (left)
+   ========================================================================= */
+function playerFeatures(seed) {
+  const r = mulberry32(seed);
+  return {
+    cap: Math.floor(r() * 3),       // 0 brim-right, 1 brim-left, 2 beanie
+    hair: Math.floor(r() * 3),      // 0 none, 1 tuft, 2 long
+    build: r() < 0.5 ? 0 : 1,       // 0 thin, 1 wide
+    stance: Math.floor(r() * 3),    // batting stance variant
+    number: 1 + Math.floor(r() * 98),
+    socks: r() < 0.5 ? 0 : 1,       // striped socks or not
+    shade: r() < 0.4                // jersey has dither shading
+  };
+}
+
+// Draws a ballplayer. px = pixel size (scale). x,y = top-left of bounding box.
+function drawPlayer(x, y, px, seed, pose, facing) {
+  facing = facing || 1;
+  const block = Math.max(2, px - 1);
+  const f = playerFeatures(seed);
+  const wide = f.build === 1;
+  const bodyW = wide ? 5 : 4;
+  // local pixel grid plotting helper (mirrors on facing)
+  const baseW = 9;
+  function p(gx, gy, c) {
+    const fx = facing === 1 ? gx : (baseW - 1 - gx);
+    rect(x + fx * block, y + gy * block, block, block, c);
+  }
+  // --- Cap / hair (row 0-1) ---
+  // head outline
+  for (let gx = 3; gx <= 5; gx++) { p(gx, 1, BLACK); }
+  p(3, 2, BLACK); p(5, 2, WHITE); p(4, 2, WHITE);
+  // face fill
+  p(4, 2, WHITE);
+  // cap
+  if (f.cap === 2) {
+    // beanie: full top
+    for (let gx = 3; gx <= 5; gx++) p(gx, 0, BLACK);
+    p(2, 1, BLACK);
+  } else {
+    for (let gx = 3; gx <= 5; gx++) p(gx, 0, BLACK);
+    // brim
+    if (f.cap === 0) { p(6, 1, BLACK); p(7, 1, BLACK); }
+    else { p(6, 1, BLACK); } // shorter brim
+  }
+  // hair tuft at neck
+  if (f.hair === 1) p(2, 2, BLACK);
+  else if (f.hair === 2) { p(2, 2, BLACK); p(2, 3, BLACK); }
+
+  // --- Torso (jersey) rows 3-5 ---
+  const torsoTop = 3;
+  for (let gy = torsoTop; gy <= 5; gy++) {
+    for (let gx = 3; gx < 3 + bodyW - 1; gx++) {
+      p(gx, gy, WHITE);
+    }
+  }
+  // jersey outline
+  for (let gy = torsoTop; gy <= 5; gy++) {
+    p(2, gy, BLACK);
+    p(2 + bodyW, gy, BLACK);
+  }
+  for (let gx = 2; gx <= 2 + bodyW; gx++) { p(gx, 6, BLACK); }
+  // chest number-ish dot / shading
+  if (f.shade) { p(3, 4, BLACK); p(4, 5, BLACK); }
+  else { p(4, 4, BLACK); }
+
+  // --- Arms / pose ---
+  if (pose === "bat") {
+    // batting: arms up holding bat, varies by stance
+    const sh = f.stance; // 0 high, 1 mid, 2 crouch
+    // back arm
+    p(2, 3 + (sh === 2 ? 1 : 0), BLACK);
+    // front arms up
+    p(6, 2, BLACK);
+    p(7, 1, BLACK);
+    // bat (diagonal up)
+    p(8, 0, BLACK);
+    p(8, 1, BLACK);
+    p(7, 0, BLACK);
+  } else if (pose === "field") {
+    // arms out, glove
+    p(1, 4, BLACK);   // glove arm
+    p(0, 4, BLACK);   // glove
+    p(0, 5, BLACK);
+    p(2 + bodyW, 4, BLACK);
+  } else {
+    // standing
+    p(1, 4, BLACK);
+    p(2 + bodyW, 4, BLACK);
+  }
+
+  // --- Legs rows 7-9 ---
+  p(3, 7, BLACK); p(3, 8, BLACK);
+  p(2 + bodyW - 1, 7, BLACK); p(2 + bodyW - 1, 8, BLACK);
+  // socks stripe
+  if (f.socks) { p(3, 8, GRAY); p(2 + bodyW - 1, 8, GRAY); }
+  // feet
+  p(2, 9, BLACK); p(2 + bodyW, 9, BLACK);
+}
+
+// Small top-down player dot (for field view) — still seeded for slight variety
+function drawDot(x, y, px, seed, c) {
+  c = c || BLACK;
+  rect(x - px, y - px, px * 2, px * 2, WHITE);
+  outline(x - px, y - px, px * 2, px * 2, BLACK, 1);
+  rect(x - 1, y - px - 1, 2, 1, BLACK); // cap nub
+}
+
+/* =========================================================================
+   TEAMS & ROSTERS
+   ========================================================================= */
+const POSITIONS = ["DH", "C", "1B", "2B", "3B", "SS", "LF", "CF", "RF"];
+const FIRST_NAMES = ["JAX","RYE","MAC","GUS","ACE","HAL","REX","VIN","CAL","TED","BUD","SLY","MOE","ZEK","ROY"];
+const LAST_NAMES  = ["STONE","HALE","WOLF","KANE","REED","BLOX","PIKE","CROW","GRAY","VANCE","HOLT","DRAKE","FOX","BLAKE","NORD"];
+
+function makeRoster(teamId) {
+  const players = [];
+  for (let i = 0; i < 9; i++) {
+    const seed = hashStr(teamId + ":" + i) ^ 0x9e3779b9;
+    const r = mulberry32(seed);
+    const fn = FIRST_NAMES[Math.floor(r() * FIRST_NAMES.length)];
+    const ln = LAST_NAMES[Math.floor(r() * LAST_NAMES.length)];
+    const power = 0.25 + r() * 0.7;
+    const contact = 0.25 + r() * 0.7;
+    const styleBias = r() < 0.5 ? -0.1 : 0.1;
+    players.push({
+      seed: seed,
+      pos: POSITIONS[i],
+      name: fn + " " + ln,
+      power: Math.min(0.95, Math.max(0.1, power + styleBias)),
+      contact: Math.min(0.95, Math.max(0.1, contact - styleBias * 0.4))
+    });
+  }
+  return players;
+}
+
+// unlockAt = total wins required to unlock. 0 = always available.
+// Locked teams unlock one at a time, a new team every 3 wins.
+const TEAMS = [
+  { id: "SF",  name: "San Francisco Sluggers", abbr: "SF",  unlockAt: 0 },
+  { id: "AZP", name: "Arizona Phoenix",        abbr: "AZP", unlockAt: 0 },
+  { id: "BOS", name: "Boston Empires",         abbr: "BOS", unlockAt: 0 },
+  { id: "WAS", name: "Washington Elite",       abbr: "WAS", unlockAt: 0 },
+  { id: "CHI", name: "Chicago Wolves",         abbr: "CHI", unlockAt: 0 },
+  { id: "DEN", name: "Denver Peaks",           abbr: "DEN", unlockAt: 3 },
+  { id: "MIA", name: "Miami Tide",             abbr: "MIA", unlockAt: 6 },
+  { id: "DET", name: "Detroit Blaze",          abbr: "DET", unlockAt: 9 },
+  { id: "SEA", name: "Seattle Armorers",       abbr: "SEA", unlockAt: 12 },
+  { id: "HOU", name: "Houston Rockets",        abbr: "HOU", unlockAt: 15 },
+  { id: "TOR", name: "Toronto Skyhawks",       abbr: "TOR", unlockAt: 18 },
+  { id: "NYT", name: "New York Titans",        abbr: "NYT", unlockAt: 21 },
+  { id: "TEX", name: "Texas Golems",           abbr: "TEX", unlockAt: 24 },
+  { id: "BUF", name: "Buffalo Krakens",        abbr: "BUF", unlockAt: 27 },
+  { id: "MON", name: "Montreal Chuggers",      abbr: "MON", unlockAt: 30 },
+  { id: "CAL", name: "Calgary Fire",           abbr: "CAL", unlockAt: 33 },
+  { id: "ANA", name: "Anaheim Lions",          abbr: "ANA", unlockAt: 36 },
+  { id: "LAM", name: "Los Angeles Monarchs",   abbr: "LAM", unlockAt: 39 },
+  { id: "BAL", name: "Baltimore Blue Crabs",   abbr: "BAL", unlockAt: 42 },
+  { id: "ATL", name: "Atlanta Holts",          abbr: "ATL", unlockAt: 45 },
+  { id: "PHI", name: "Philadelphia Phantoms",  abbr: "PHI", unlockAt: 48 },
+  { id: "MIN", name: "Minnesota Frost",        abbr: "MIN", unlockAt: 51 },
+  { id: "ORL", name: "Orlando Gators",         abbr: "ORL", unlockAt: 54 },
+  { id: "COL", name: "Colorado Mavericks",     abbr: "COL", unlockAt: 57 },
+  { id: "OAK", name: "Oakland Knights",        abbr: "OAK", unlockAt: 60 },
+  { id: "CLE", name: "Cleveland Cyclops",      abbr: "CLE", unlockAt: 63 },
+  { id: "SD",  name: "San Diego Raiders",      abbr: "SD",  unlockAt: 66 },
+  { id: "TB",  name: "Tampa Bay Devils",       abbr: "TB",  unlockAt: 69 },
+  { id: "MIL", name: "Milwaukee Invaders",     abbr: "MIL", unlockAt: 72 },
+  { id: "KCC", name: "Kansas City Chasers",    abbr: "KCC", unlockAt: 75 },
+];
+TEAMS.forEach(t => t.roster = makeRoster(t.id));
+
+const TEAM_LOGOS = {};
+function loadTeamLogo(teamId, src) {
+  const img = new Image();
+  img.src = src;
+  TEAM_LOGOS[teamId] = img;
+}
+function drawTeamLogo(team, x, y, w, h) {
+  const img = TEAM_LOGOS[team.id];
+  if (!img || (!img.complete && img.naturalWidth === 0)) return false;
+  const scale = Math.min(w / img.width, h / img.height);
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+  const dx = x + (w - dw) / 2;
+  const dy = y + (h - dh) / 2;
+  ctx.drawImage(img, dx, dy, dw, dh);
+  return true;
+}
+loadTeamLogo("SF", "SF LOGO.png");
+loadTeamLogo("AZP", "AZ LOGO.png");
+loadTeamLogo("BOS", "BOS LOGO.png");
+
+/* =========================================================================
+   SAVE / LOAD (localStorage)
+   ========================================================================= */
+const SAVE_KEY = "baseballArcade.save";
+let save = { wins: 0, losses: 0 };
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw) save = Object.assign(save, JSON.parse(raw));
+  } catch (e) {}
+}
+function writeSave() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+}
+function maxUnlockWins() {
+  let m = 0;
+  for (const t of TEAMS) if (t.unlockAt > m) m = t.unlockAt;
+  return m;
+}
+// Wins required to unlock the next still-locked team, or null if all unlocked.
+function nextUnlockWins() {
+  let next = null;
+  for (const t of TEAMS) {
+    if (save.wins < t.unlockAt && (next === null || t.unlockAt < next)) next = t.unlockAt;
+  }
+  return next;
+}
+function teamsUnlocked() { return save.wins >= maxUnlockWins(); }
+function isTeamAvailable(t) { return save.wins >= t.unlockAt; }
+loadSave();
+
+/* =========================================================================
+   GAME STATE MACHINE
+   ========================================================================= */
+const SCREEN = { TITLE: "TITLE", MENU: "MENU", SELECT: "SELECT", GAME: "GAME", RESULT: "RESULT" };
+let screen = SCREEN.TITLE;
+
+let blink = 0;          // for flashing prompts
+let transitionMsg = null, transitionTimer = 0, transitionNext = null;
+
+function flash(msg, frames, next) {
+  transitionMsg = msg; transitionTimer = frames; transitionNext = next;
+}
+
+/* =========================================================================
+   TITLE SCREEN
+   ========================================================================= */
+let groundScroll = 0;
+function updateTitle() {
+  groundScroll = (groundScroll + 2) % 32;
+  if (pressed("action")) { screen = SCREEN.MENU; menuIndex = 0; }
+}
+function drawGround(y) {
+  rect(0, y, W, 2, BLACK);
+  for (let x = -groundScroll; x < W; x += 32) {
+    rect(x, y + 4, 6, 1, BLACK);
+    rect(x + 16, y + 7, 3, 1, BLACK);
+  }
+}
+function drawTitle() {
+  clear(WHITE);
+  // big blocky title
+  textCenter("BASEBALL", 56, 56, BLACK);
+  textCenter("ARCADE", 110, 56, BLACK);
+  // a little baseball icon
+  const bx = W / 2, by = 168;
+  rect(bx - 14, by - 14, 28, 28, WHITE);
+  outline(bx - 14, by - 14, 28, 28, BLACK, 2);
+  ctx.strokeStyle = BLACK; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(bx - 18, by, 16, -0.7, 0.7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(bx + 18, by, 16, Math.PI - 0.7, Math.PI + 0.7); ctx.stroke();
+  drawGround(210);
+  if ((blink >> 4) & 1) textCenter("PRESS SPACE TO START", 232, 14, BLACK);
+}
+
+/* =========================================================================
+   MENU SCREEN (Quick Play only)
+   ========================================================================= */
+let menuIndex = 0;
+const MENU_ITEMS = ["QUICK PLAY"];
+function updateMenu() {
+  if (pressed("back")) { screen = SCREEN.TITLE; return; }
+  if (pressed("action")) {
+    if (MENU_ITEMS[menuIndex] === "QUICK PLAY") {
+      screen = SCREEN.SELECT;
+      initSelect();
+    }
+  }
+}
+function drawMenu() {
+  clear(WHITE);
+  textCenter("BASEBALL ARCADE", 28, 28, BLACK);
+  drawGround(70);
+  for (let i = 0; i < MENU_ITEMS.length; i++) {
+    const y = 110 + i * 30;
+    if (i === menuIndex) {
+      outline(W / 2 - 90, y - 6, 180, 26, BLACK, 2);
+      if ((blink >> 3) & 1) text(">", W / 2 - 110, y, 18, BLACK);
+    }
+    textCenter(MENU_ITEMS[i], y, 18, BLACK);
+  }
+  text("WINS: " + save.wins, 12, H - 20, 12, BLACK);
+  if (teamsUnlocked()) text("ALL TEAMS UNLOCKED", W - 12, H - 20, 12, BLACK, "right");
+  else text("WIN " + (nextUnlockWins() - save.wins) + " MORE FOR NEXT TEAM", W - 12, H - 20, 12, BLACK, "right");
+}
+
+/* =========================================================================
+   TEAM SELECT SCREEN
+   ========================================================================= */
+let selStage = 0;      // 0 = pick your team, 1 = pick opponent
+let selCursor = 0;
+let selScroll = 0;     // vertical scroll offset (px) for the team grid
+let userTeam = null, oppTeam = null;
+
+// Grid layout for the team list.
+const SEL = { cols: 2, cellW: 200, cellH: 60, gapX: 10, gapY: 6, top: 38 };
+function selViewportH() { return H - SEL.top - 4; }
+function selRowH() { return SEL.cellH + SEL.gapY; }
+function selGridX0() { return (W - SEL.cols * SEL.cellW - (SEL.cols - 1) * SEL.gapX) / 2; }
+function selTotalH() { return Math.ceil(TEAMS.length / SEL.cols) * selRowH() - SEL.gapY; }
+function selMaxScroll() { return Math.max(0, selTotalH() - selViewportH()); }
+
+function initSelect() {
+  selStage = 0; selCursor = 0; selScroll = 0; userTeam = null; oppTeam = null;
+}
+function gridCols() { return SEL.cols; }
+function moveCursor(dx, dy) {
+  const cols = gridCols();
+  let idx = selCursor + dx + dy * cols;
+  if (idx < 0) idx = 0;
+  if (idx >= TEAMS.length) idx = TEAMS.length - 1;
+  selCursor = idx;
+  ensureCursorVisible();
+}
+// Keep the selected cell within the scroll viewport.
+function ensureCursorVisible() {
+  const row = Math.floor(selCursor / SEL.cols);
+  const cellTop = row * selRowH();
+  const cellBottom = cellTop + SEL.cellH;
+  if (cellTop < selScroll) selScroll = cellTop;
+  if (cellBottom > selScroll + selViewportH()) selScroll = cellBottom - selViewportH();
+  selScroll = Math.max(0, Math.min(selMaxScroll(), selScroll));
+}
+function updateSelect() {
+  if (pressed("back")) {
+    if (selStage === 1) { selStage = 0; selCursor = 0; selScroll = 0; ensureCursorVisible(); }
+    else screen = SCREEN.MENU;
+    return;
+  }
+  if (pressed("left")) moveCursor(-1, 0);
+  if (pressed("right")) moveCursor(1, 0);
+  if (pressed("up")) moveCursor(0, -1);
+  if (pressed("down")) moveCursor(0, 1);
+  if (pressed("action")) {
+    const t = TEAMS[selCursor];
+    if (!isTeamAvailable(t)) { flash("TEAM LOCKED!", 45, null); return; }
+    if (selStage === 0) {
+      userTeam = t; selStage = 1; selCursor = 0;
+      // skip onto a different default opponent
+      if (TEAMS[selCursor] === userTeam) selCursor = 1;
+      selScroll = 0; ensureCursorVisible();
+    } else {
+      if (t === userTeam) { flash("PICK A DIFFERENT TEAM!", 45, null); return; }
+      oppTeam = t;
+      startGame();
+    }
+  }
+}
+function drawSelect() {
+  clear(WHITE);
+  // Controls above the title.
+  textCenter("ARROWS MOVE  SPACE SELECT  ESC BACK", 6, 11, BLACK);
+  textCenter(selStage === 0 ? "SELECT YOUR TEAM" : "SELECT OPPONENT", 20, 16, BLACK);
+
+  const cols = SEL.cols, cellW = SEL.cellW, cellH = SEL.cellH;
+  const gx0 = selGridX0();
+  const viewTop = SEL.top, viewH = selViewportH();
+
+  // Clip drawing to the scrollable viewport.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, viewTop, W, viewH);
+  ctx.clip();
+
+  for (let i = 0; i < TEAMS.length; i++) {
+    const cx = i % cols, cy = Math.floor(i / cols);
+    const x = gx0 + cx * (cellW + SEL.gapX);
+    const y = viewTop + cy * selRowH() - selScroll;
+    // Skip cells fully outside the viewport.
+    if (y + cellH < viewTop || y > viewTop + viewH) continue;
+    const t = TEAMS[i];
+    const avail = isTeamAvailable(t);
+    rect(x, y, cellW, cellH, WHITE);
+    outline(x, y, cellW, cellH, BLACK, i === selCursor ? 3 : 1);
+    if (!avail) ditherRect(x + 2, y + 2, cellW - 4, cellH - 4, 3);
+    // team logo / captain sprite preview
+    if (drawTeamLogo(t, x + 6, y + 6, 48, 48)) {}
+    else drawPlayer(x + 10, y + 12, 4, t.roster[0].seed, "bat", 1);
+    text(t.abbr, x + 62, y + 10, 15, BLACK);
+    textFit(t.name, x + 62, y + 32, 12, avail ? BLACK : GRAY, "left", cellW - 62 - 8);
+    if (!avail) text("LOCKED (" + t.unlockAt + " WINS)", x + 56, y + 46, 10, BLACK);
+    if (userTeam === t && selStage === 1) text("YOU", x + cellW - 36, y + 6, 12, BLACK);
+  }
+  ctx.restore();
+
+  // Scroll indicators.
+  if (selScroll > 4 && ((blink >> 3) & 1)) textCenter("\u25B2", viewTop - 1, 12, BLACK);
+  if (selScroll < selMaxScroll() - 4 && ((blink >> 3) & 1)) textCenter("\u25BC", H - 14, 12, BLACK);
+}
+
+const SWING_IMAGE_SOURCES = [
+  "Batter STANCE.png",
+  "Batter MID SWING.png",
+  "Batter FOLLOW THROUGH.png"
+];
+const SWING_IMAGES = [];
+let swingIndex = 0;
+let swingActive = false;
+let swingTimer = 0;
+let swingFrameTimer = 0;
+
+function loadSwingImages() {
+  for (const src of SWING_IMAGE_SOURCES) {
+    const img = new Image();
+    img.src = src;
+    SWING_IMAGES.push(img);
+  }
+}
+
+function startGame() {
+  screen = SCREEN.GAME;
+  swingActive = false;
+  swingTimer = 0;
+  swingFrameTimer = 0;
+  swingIndex = 0;
+}
+
+function updateGame() {
+  if (pressed("back")) { screen = SCREEN.MENU; menuIndex = 0; return; }
+  if (pressed("action") && !swingActive) {
+    swingActive = true;
+    swingTimer = 0;
+    swingFrameTimer = 0;
+    swingIndex = 0;
+  }
+  if (swingActive) {
+    swingFrameTimer++;
+    if (swingFrameTimer >= 10) {
+      swingFrameTimer = 0;
+      swingTimer++;
+      if (swingTimer >= SWING_IMAGES.length) {
+        swingActive = false;
+        swingTimer = SWING_IMAGES.length - 1;
+      }
+      swingIndex = swingTimer;
+    }
+  }
+}
+
+function drawSwingFallback() {
+  const frame = swingIndex;
+  const xOffset = frame === 1 ? 6 : frame === 2 ? -6 : 0;
+  const yOffset = frame === 1 ? -2 : frame === 2 ? 2 : 0;
+  drawPlayer(W / 2 - 28 + xOffset, H / 2 + 10 + yOffset, 6, userTeam ? userTeam.roster[0].seed : 0, "bat", -1);
+  rect(W / 2 - 14, H / 2 - 2, 18, 3, BLACK);
+  rect(W / 2 - 6, H / 2 - 8, 8, 3, BLACK);
+}
+
+function drawSwingImage() {
+  const img = SWING_IMAGES[swingIndex];
+  if (img && img.complete && img.naturalWidth > 0) {
+    const padding = 20;
+    const maxW = W - padding * 2;
+    const maxH = H - padding * 2;
+    const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+    const dw = img.width * scale;
+    const dh = img.height * scale;
+    const x = W / 2 - dw / 2;
+    const y = H / 2 - dh / 2;
+    ctx.drawImage(img, x, y, dw, dh);
+    return;
+  }
+  drawSwingFallback();
+}
+
+function drawBatterPlaceholder() {
+  textCenter("PRESS SPACE TO SWING", H / 2 - 20, 16, BLACK);
+  drawPlayer(W / 2 - 28, H / 2 + 10, 6, userTeam ? userTeam.roster[0].seed : 0, "bat", -1);
+}
+
+function drawGame() {
+  clear(WHITE);
+  const title = "QUICK PLAY";
+  textCenter(title, 18, 28, BLACK);
+  if (userTeam && oppTeam) {
+    text(userTeam.abbr + " VS " + oppTeam.abbr, W / 2, 52, 18, BLACK);
+  }
+  rect(20, 80, W - 40, 2, BLACK);
+  text("PLAYER: " + (userTeam ? userTeam.name : "N/A"), 22, 90, 12, BLACK);
+  text("OPPONENT: " + (oppTeam ? oppTeam.name : "N/A"), 22, 108, 12, BLACK);
+  text("PRESS ESC TO RETURN", 22, H - 24, 12, BLACK);
+  if (swingActive) {
+    drawSwingImage();
+    textCenter("SWING!", H - 38, 16, BLACK);
+  } else {
+    drawBatterPlaceholder();
+  }
+}
+
+function update() {
+  blink++;
+  switch (screen) {
+    case SCREEN.TITLE: updateTitle(); break;
+    case SCREEN.MENU: updateMenu(); break;
+    case SCREEN.SELECT: updateSelect(); break;
+    case SCREEN.GAME: updateGame(); break;
+  }
+  clearJustPressed();
+}
+
+function render() {
+  switch (screen) {
+    case SCREEN.TITLE: drawTitle(); break;
+    case SCREEN.MENU: drawMenu(); break;
+    case SCREEN.SELECT: drawSelect(); break;
+    case SCREEN.GAME: drawGame(); break;
+  }
+}
+
+function frame() {
+  update();
+  render();
+  requestAnimationFrame(frame);
+}
+
+loadSwingImages();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+
+
